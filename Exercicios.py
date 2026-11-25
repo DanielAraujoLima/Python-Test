@@ -1262,5 +1262,68 @@ print(lista_soma_longa)
 
 
 
+# EXERCÍCIO 20:
+# Exercício - Lista de tarefas com desfazer e refazer
+# Música para codar =)
+# Everybody wants to rule the world - Tears for fears
+# todo = [] -> lista de tarefas
+# todo = ['fazer café'] -> Adicionar fazer café
+# todo = ['fazer café', 'caminhar'] -> Adicionar caminhar
+# desfazer = ['fazer café',] -> Refazer ['caminhar']
+# desfazer = [] -> Refazer ['caminhar', 'fazer café']
+# refazer = todo ['fazer café']
+# refazer = todo ['fazer café', 'caminhar']
+
+# RESPOSTA:
+
+import os
+
+def adicionar(valor, lista=None):
+        if lista is None:
+            lista = []
+        lista.append(valor)
+        return lista
+
+def desfazer(lista, historico):
+    if lista:
+        historico.append(lista.pop())
+    else:
+        print('')
+        print('Não há mais tarefas para desfazer!')
+    return
+
+     
+def refazer(lista, historico):
+    if historico:
+        lista.append(historico.pop())
+    else:
+        print('')
+        print('Não há mais tarefas para desfazer!')
+    return
+
+valor = []
+historico = []
+
+while True:
+    print('Comandos: Listar, desfazer, refazer')
+    todo = input('Digite uma tarefa ou comando: ').lower()
+
+    if todo == 'listar':
+        print('\n'.join(valor))
+        print('')
+    elif todo == 'desfazer':
+        desfazer(valor, historico)
+        print('\n'.join(valor))
+        print('')
+    elif todo == 'refazer':
+        refazer(valor, historico)
+        print('\n'.join(valor))
+        print('')
+    elif todo == 'clear':
+         os.system('cls')
+    else:
+        adicionar(todo, valor)
+        print('\n'.join(valor))
+        print('')
 
 
