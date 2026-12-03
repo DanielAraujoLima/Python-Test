@@ -1439,3 +1439,81 @@ while True:
 
     salvar(tarefas, CAMINHO_ARQUIVO)
 
+
+
+
+# EXERCÍCIO 22:
+# Exercício - Salve sua classe em JSON
+# Salve os dados da sua classe em JSON
+# e depois crie novamente as instâncias
+# da classe com os dados salvos
+# Faça em arquivos separados.
+
+# PARA SALVAR NO JSON:
+# RESPOSTA:
+# ARQUIVO aulaA.py
+
+import json
+
+
+class Pessoa:
+    ano_atual = 2026
+
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+
+    def get_ano_nascimento(self):
+        return Pessoa.ano_atual - self.idade
+
+
+dados = {'nome': 'João', 'idade': 35}
+dados_2 = {'nome': 'Gabriel', 'idade': 15}
+dados_3 = {'nome': 'Maria', 'idade': 65}
+p1 = Pessoa(**dados)
+p2 = Pessoa(**dados_2)
+p3 = Pessoa(**dados_3)
+
+
+
+with open('aulaexcercicio.json', 'w') as classe:
+    json.dump([vars(p1), vars(p2), vars(p3)], classe, indent=2, ensure_ascii=False)
+
+
+
+# ARQUIVO aulaB.py
+# PARA RECUPERAR OS ARQUIVOS JSON:
+
+import json
+
+from aula import Pessoa
+
+with open('aulaexcercicio.json', 'r') as classe:
+    pessoas = json.load(classe)
+    p1 = Pessoa(**pessoas[0])
+    p2 = Pessoa(**pessoas[1])
+    p3 = Pessoa(**pessoas[2])
+
+    print(p1.nome, p1.idade)
+    print(p2.nome, p2.idade)
+    print(p3.nome, p3.idade)
+
+
+
+
+# ARQUIVO JSON
+[
+  {
+    "nome": "Jo�o",
+    "idade": 35
+  },
+  {
+    "nome": "Gabriel",
+    "idade": 15
+  },
+  {
+    "nome": "Maria",
+    "idade": 65
+  }
+]
